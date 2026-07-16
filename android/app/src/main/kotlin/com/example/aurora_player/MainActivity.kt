@@ -1,4 +1,4 @@
-package com.example.aurora_player
+package com.example.zenova_player
 
 import io.flutter.embedding.android.FlutterActivity
 

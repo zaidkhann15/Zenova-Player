@@ -1,6 +1,6 @@
 {
-    "name": "aurora_player",
-    "short_name": "aurora_player",
+    "name": "zenova_player",
+    "short_name": "zenova_player",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

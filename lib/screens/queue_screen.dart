@@ -94,7 +94,7 @@ class _QueueScreenState extends State<QueueScreen> {
 
                             player.currentIndex = -1;
                             player.currentTitle = "No song playing";
-                            player.currentArtist = "Aurora Player";
+                            player.currentArtist = "Zenova Player";
 
                             player.songNotifier.value++;
 
@@ -107,7 +107,7 @@ class _QueueScreenState extends State<QueueScreen> {
 
                             player.currentIndex = -1;
                             player.currentTitle = "No song playing";
-                            player.currentArtist = "Aurora Player";
+                            player.currentArtist = "Zenova Player";
 
                             player.songNotifier.value++;
 

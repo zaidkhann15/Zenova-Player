@@ -23,7 +23,7 @@ class PlayerService {
   int currentIndex = -1;
 
   String currentTitle = "No song playing";
-  String currentArtist = "Aurora Player";
+  String currentArtist = "Zenova";
 
   bool isShuffleEnabled = false;
 

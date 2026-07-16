@@ -5,19 +5,20 @@ import 'services/player_service.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../services/favorites_service.dart';
 import 'screens/queue_screen.dart';
+import '../services/media_store_service.dart';
 
 void main() {
-  runApp(const AuroraPlayer());
+  runApp(const ZenovaPlayer());
 }
 
-class AuroraPlayer extends StatelessWidget {
-  const AuroraPlayer({super.key});
+class ZenovaPlayer extends StatelessWidget {
+  const ZenovaPlayer({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Aurora Player',
+      title: 'Zenova',
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: const Color(0xFF0B0B0F),
       ),
@@ -168,7 +169,7 @@ class HomeScreen extends StatelessWidget {
           children: [
 
             const Text(
-              "Aurora",
+              "Zenova",
               style: TextStyle(
                 fontSize: 34,
                 fontWeight: FontWeight.bold,
@@ -280,17 +281,32 @@ class _SongsScreenState extends State<SongsScreen> {
   
   Future<void> loadSongs() async {
     print("LOAD SONGS CALLED");
+
     setState(() {
       isLoading = true;
     });
 
+    final permissionGranted =
+        await MediaStoreService().requestPermission();
+
+    print("Permission granted: $permissionGranted");
+
+    if (!permissionGranted) {
+      setState(() {
+        isLoading = false;
+      });
+      return;
+    }
+
     final loadedSongs = await musicService.getSongs();
+
+    print("Songs loaded: ${loadedSongs.length}");
 
     if (!mounted) return;
 
     setState(() {
       songs = loadedSongs;
-      cachedSongs = loadedSongs; // <-- cache here
+      cachedSongs = loadedSongs;
       isLoading = false;
     });
   }

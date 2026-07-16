@@ -1,4 +1,4 @@
-# aurora_player
+# zenova_player
 
 A new Flutter project.
 
